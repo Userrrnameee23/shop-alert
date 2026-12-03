@@ -14,11 +14,21 @@
         serviceWorkerParam: { scope: "/shop-alert/" },
         serviceWorkerPath: "OneSignalSDKWorker.js",
       });
+      document.getElementById("status").innerText = "Status: Ready (" + OneSignal.Notifications.permission + ")";
     });
+
+    function askNotif() {
+      document.getElementById("status").innerText = "Requesting permission...";
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.Notifications.requestPermission();
+        document.getElementById("status").innerText = "Permission: " + OneSignal.Notifications.permission;
+      });
+    }
   </script>
 </head>
 <body style="font-family: -apple-system, sans-serif; text-align: center; padding-top: 60px;">
   <h2>Shopify</h2>
-  <button onclick="OneSignalDeferred.push(function(OneSignal) { OneSignal.Slidedown.promptPush(); });" style="padding: 15px 28px; font-size: 18px; background: #008060; color: white; border: none; border-radius: 10px; font-weight: 600;">Enable Notifications</button>
+  <button onclick="askNotif()" style="padding: 15px 28px; font-size: 18px; background: #008060; color: white; border: none; border-radius: 10px; font-weight: 600;">Enable Notifications</button>
+  <p id="status" style="margin-top: 20px; color: #555; font-size: 15px;">Loading SDK...</p>
 </body>
 </html>

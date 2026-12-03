@@ -5,30 +5,39 @@
   <title>Shopify</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://shopify.com">
-  <script src="https://onesignal.com" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "34ccb4ca-ede6-40b0-bdf8-cc91799f6020",
-        serviceWorkerParam: { scope: "/shop-alert/" },
-        serviceWorkerPath: "OneSignalSDKWorker.js",
-      });
-      document.getElementById("status").innerText = "Status: Ready (" + OneSignal.Notifications.permission + ")";
-    });
-
-    function askNotif() {
-      document.getElementById("status").innerText = "Requesting permission...";
-      OneSignalDeferred.push(async function(OneSignal) {
-        await OneSignal.Notifications.requestPermission();
-        document.getElementById("status").innerText = "Permission: " + OneSignal.Notifications.permission;
-      });
-    }
-  </script>
 </head>
 <body style="font-family: -apple-system, sans-serif; text-align: center; padding-top: 60px;">
   <h2>Shopify</h2>
-  <button onclick="askNotif()" style="padding: 15px 28px; font-size: 18px; background: #008060; color: white; border: none; border-radius: 10px; font-weight: 600;">Enable Notifications</button>
-  <p id="status" style="margin-top: 20px; color: #555; font-size: 15px;">Loading SDK...</p>
+  <button onclick="fireAlerts()" style="padding: 16px 30px; font-size: 18px; background: #008060; color: white; border: none; border-radius: 10px; font-weight: 600;">Start Notifications</button>
+  <p id="status" style="margin-top: 20px; color: #555;">Ready</p>
+
+  <script>
+    async function fireAlerts() {
+      const status = document.getElementById("status");
+      if (!("Notification" in window)) {
+        status.innerText = "Update iOS to 16.4+ first";
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      status.innerText = "Permission: " + perm;
+      if (perm === "granted") {
+        const reg = await navigator.serviceWorker.register("sw.js");
+        await navigator.serviceWorker.ready;
+        const orders = [
+          "Your store has a new order for 2 items totaling R1,290.00",
+          "Your store has a new order for 1 item totaling R649.00",
+          "Your store has a new order for 3 items totaling R2,150.00"
+        ];
+        orders.forEach((text, i) => {
+          setTimeout(() => {
+            reg.showNotification("Shopify", {
+              body: text,
+              icon: "https://shopify.com"
+            });
+          }, (i + 1) * 6000);
+        });
+      }
+    }
+  </script>
 </body>
 </html>

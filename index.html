@@ -5,9 +5,20 @@
   <title>Shopify</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://shopify.com">
+  <script src="https://onesignal.com" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "34ccb4ca-ede6-40b0-bdf8-cc91799f6020",
+        serviceWorkerParam: { scope: "/shop-alert/" },
+        serviceWorkerPath: "OneSignalSDKWorker.js",
+      });
+    });
+  </script>
 </head>
-<body style="font-family: -apple-system, sans-serif; text-align: center; padding-top: 50px;">
-  <h2>Shopify Push Ready</h2>
-  <button id="enable-btn" style="padding: 15px 25px; font-size: 18px; background: #008060; color: white; border: none; border-radius: 8px;">Enable Notifications</button>
+<body style="font-family: -apple-system, sans-serif; text-align: center; padding-top: 60px;">
+  <h2>Shopify</h2>
+  <button onclick="OneSignalDeferred.push(function(OneSignal) { OneSignal.Slidedown.promptPush(); });" style="padding: 15px 28px; font-size: 18px; background: #008060; color: white; border: none; border-radius: 10px; font-weight: 600;">Enable Notifications</button>
 </body>
 </html>

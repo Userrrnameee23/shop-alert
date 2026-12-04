@@ -1,11 +1,11 @@
 {
-  "name": "Shopify",
-  "short_name": "Shopify",
+  "name": "Shop",
+  "short_name": "Shop",
   "start_url": "/shop-alert/",
   "display": "standalone",
   "icons": [
     {
-      "src": "https://shopify.com",
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }

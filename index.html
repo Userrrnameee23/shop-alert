@@ -2,9 +2,9 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shopify</title>
+  <title>Shop</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="https://shopify.com">
+  <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body style="font-family: -apple-system, sans-serif; text-align: center; padding-top: 60px;">
   <h2>Shopify</h2>
@@ -14,25 +14,21 @@
   <script>
     async function fireAlerts() {
       const status = document.getElementById("status");
-      if (!("Notification" in window)) {
-        status.innerText = "Update iOS to 16.4+ first";
-        return;
-      }
       const perm = await Notification.requestPermission();
       status.innerText = "Permission: " + perm;
       if (perm === "granted") {
         const reg = await navigator.serviceWorker.register("sw.js");
         await navigator.serviceWorker.ready;
         const orders = [
-          "Your store has a new order for 2 items totaling R1,290.00",
-          "Your store has a new order for 1 item totaling R649.00",
-          "Your store has a new order for 3 items totaling R2,150.00"
+          "thescentvault_za has a new order for 2 items totaling $70.49 from Online Store.",
+          "thescentvault_za has a new order for 1 item totaling $44.99 from Online Store.",
+          "thescentvault_za has a new order for 3 items totaling $118.50 from Online Store."
         ];
         orders.forEach((text, i) => {
           setTimeout(() => {
             reg.showNotification("Shopify", {
               body: text,
-              icon: "https://shopify.com"
+              icon: "icon.png"
             });
           }, (i + 1) * 6000);
         });
